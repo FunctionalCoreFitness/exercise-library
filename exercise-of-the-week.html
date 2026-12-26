@@ -2,14 +2,767 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>Exercise of the Week — Functional Core Fitness</title>
-  <link rel="canonical" href="https://functionalcorefitness.github.io/Exercise-of-the-week/exercise-of-the-week.html" />
-  <meta http-equiv="refresh" content="0; url=/Exercise-of-the-week/exercise-of-the-week.html" />
-  <script>location.replace('/Exercise-of-the-week/exercise-of-the-week.html' + location.search);</script>
-  <style>body{background:#0a1628;color:#c8d4e8;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}a{color:#f5a623}</style>
+  <meta name="description" content="A new functional movement tutorial every week from Coach Omar Lima at Functional Core Fitness in Mountain View and Los Altos, CA." />
+  <meta name="theme-color" content="#0a1628" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Functional Core Fitness" />
+  <meta property="og:title" content="Exercise of the Week — Functional Core Fitness" />
+  <meta property="og:description" content="A new functional movement tutorial every week from Coach Omar Lima." />
+  <meta property="og:url" content="https://functionalcorefitness.github.io/Exercise-of-the-week/exercise-of-the-week.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1628'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23f5a623'%3EFCF%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Analytics 4 (FCF Exercise of the Week) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-86LMLPZE5K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-86LMLPZE5K');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --blue: #1a3a6b;
+      --gold: #f5a623;
+      --gold-light: #ffd06b;
+      --white: #ffffff;
+      --silver: #c8d4e8;
+      --accent: #2d7dd2;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--navy); color: var(--white); font-family: 'Barlow', sans-serif; min-height: 100vh; overflow-x: hidden; overflow-y: auto; -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; }
+    .bg-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(45,125,210,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(45,125,210,0.06) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+    .bg-glow { position: fixed; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(45,125,210,0.15) 0%, transparent 70%); top: -200px; right: -200px; pointer-events: none; z-index: 0; animation: pulse 6s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 1; } }
+    .page { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 16px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+    .brand { display: inline-block; background:#fff;border-radius:10px;padding:6px 12px;box-shadow:0 4px 18px rgba(0,0,0,.35); }
+    .brand img { height: 38px; width: auto; display: block; }
+    .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+    .week-badge { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 100px; padding: 6px 18px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; color: var(--silver); text-transform: uppercase; }
+    .coach-line { font-size:0.7rem; color:var(--silver); letter-spacing:0.08em; }
+
+    /* Hero — the whole block is swipeable */
+    .hero { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .eyebrow { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; text-shadow: 0 0 30px rgba(245,166,35,0.5); text-align: center; transition: color .2s; }
+    .eyebrow.browsing { color: var(--silver); text-shadow: none; }
+    .exercise-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4.2rem, 15vw, 10rem); line-height: 0.9; letter-spacing: 0.03em; background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 10px; text-align: center; overflow-wrap: normal; word-break: normal; hyphens: none; }
+    .tagline { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--silver); margin-bottom: 18px; text-align: center; }
+    @media (max-width: 600px) { .eyebrow { font-size: 1.7rem; letter-spacing: 0.16em; } .tagline { font-size: 0.95rem; } }
+    .anim { animation: fadeUp 0.45s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Navigation bar */
+    .nav-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .nav-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 100px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: var(--silver); font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+    .nav-btn:hover { background: rgba(45,125,210,0.2); border-color: rgba(45,125,210,0.5); color: var(--white); }
+    .nav-btn:focus-visible, .benefit:focus-visible, .muscle-tag:focus-visible, .yt-button:focus-visible, .lib-item:focus-visible, .modal-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .nav-btn.arrow { width: 44px; padding: 0; font-size: 1.2rem; }
+    .nav-btn.today { background: var(--gold); border-color: var(--gold); color: var(--navy); display: none; }
+    .nav-btn.today.show { display: inline-flex; }
+    .nav-count { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; color: rgba(255,255,255,0.45); text-transform: uppercase; min-width: 62px; text-align: center; }
+
+    .gold-line { height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent), transparent); border-radius: 2px; margin-bottom: 28px; }
+    .main-grid { display: grid; grid-template-columns: 1fr 380px; gap: 28px; margin-bottom: 28px; }
+    @media (max-width: 720px) { .main-grid { grid-template-columns: 1fr; } }
+    .video-col { display: flex; flex-direction: column; gap: 10px; }
+    .video-wrap { position: relative; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,166,35,0.15); }
+    .video-wrap::before { content: ''; display: block; padding-top: 56.25%; }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .video-hint { text-align: center; color: rgba(255,255,255,0.4); font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    .swipe-feedback { position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%); color: white; font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.1em; background: rgba(0,0,0,0.75); padding: 10px 24px; border-radius: 24px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 50; white-space: nowrap; }
+    .swipe-feedback.show { opacity: 1; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 22px; }
+    .card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .card-title small { font-size: 0.68rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.35); font-weight: 600; }
+    .description { font-size: 0.95rem; line-height: 1.65; color: var(--silver); }
+    .muscles-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .muscle-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--silver); background: rgba(45,125,210,0.12); border: 1px solid rgba(45,125,210,0.25); border-radius: 100px; padding: 3px 10px; }
+    button.muscle-tag { cursor: pointer; transition: background .15s, color .15s; }
+    button.muscle-tag::after { content: ' ›'; color: var(--gold); }
+    button.muscle-tag:hover { background: rgba(245,166,35,0.18); border-color: rgba(245,166,35,0.45); color: var(--white); }
+    .anatomy-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
+    .anatomy-body { width: 65px; }
+    .anatomy-body svg { width: 100%; height: auto; }
+    .muscle-region { fill: rgba(45,125,210,0.15); stroke: rgba(45,125,210,0.3); stroke-width: 1; }
+    .muscle-region.active { fill: rgba(245,166,35,0.65); stroke: #f5a623; stroke-width: 1.5; }
+    .body-outline { fill: rgba(255,255,255,0.06); stroke: rgba(255,255,255,0.2); stroke-width: 1; }
+    .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .benefit { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; border-radius: 10px; padding: 4px; transition: background 0.15s; background: none; border: none; text-align: left; }
+    .benefit:hover { background: rgba(45,125,210,0.15); }
+    .benefit-icon { width: 36px; height: 36px; background: rgba(45,125,210,0.15); border: 1px solid rgba(45,125,210,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .benefit-text { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--white); line-height: 1.3; padding-top: 2px; }
+    .next-week-label { font-size: 0.8rem; color: var(--silver); margin-bottom: 6px; }
+    .next-week-name { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.05em; color: rgba(255,255,255,0.3); }
+    .next-week-tag { display: inline-block; margin-top: 6px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.25); border-radius: 100px; padding: 3px 12px; }
+    .channel-card { background: linear-gradient(135deg, rgba(26,58,107,0.8) 0%, rgba(10,22,40,0.9) 100%); border: 1px solid rgba(45,125,210,0.3); }
+    .yt-button { display: inline-flex; align-items: center; gap: 10px; background: #ff0000; color: white; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 12px 22px; border-radius: 10px; margin-top: 14px; transition: transform 0.15s, box-shadow 0.15s; width: 100%; justify-content: center; text-align: center; }
+    .yt-button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,0,0,0.35); }
+    .yt-button.ghost { margin-top:6px; background:rgba(45,125,210,0.2); border:1px solid rgba(45,125,210,0.4); color:var(--silver); }
+    .yt-button.ghost:hover { box-shadow: 0 8px 24px rgba(45,125,210,0.3); }
+    .channel-blurb { font-size: 0.88rem; color: var(--silver); line-height: 1.5; }
+    .qr-row { display:flex; align-items:center; gap:14px; }
+    .qr-box { background:white; border-radius:10px; padding:7px; flex-shrink:0; }
+    #qrCode { width:80px; height:80px; display:block; border-radius:4px; }
+    .join-card { background:linear-gradient(135deg,rgba(245,166,35,0.15) 0%,rgba(10,22,40,0.9) 100%); border:1px solid rgba(245,166,35,0.3); }
+    .join-link { display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; color:var(--gold); font-family:'Bebas Neue',sans-serif; font-size:1.2rem; letter-spacing:0.1em; }
+    .join-sub { text-align:center; font-size:0.68rem; color:var(--silver); margin-top:4px; }
+    .bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 600px) { .bottom-row { grid-template-columns: 1fr; } }
+    .tips-list { list-style: none; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; color: var(--silver); line-height: 1.4; }
+    .tips-list li:last-child { border-bottom: none; }
+    .tip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 6px; }
+    .share-row { display:flex; gap:8px; margin-top:6px; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.3); }
+    .footer-note { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+    /* Modals */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .modal-overlay.active { display: flex; }
+    .modal { background: #0f1e35; border: 1px solid rgba(45,125,210,0.3); border-radius: 20px; padding: 28px; max-width: 560px; width: 100%; max-height: 85vh; overflow-y: auto; position: relative; animation: modalIn 0.25s ease both; }
+    .modal.wide { max-width: 760px; }
+    @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-close { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.08); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.05em; color: var(--gold); margin-bottom: 4px; padding-right: 44px; }
+    .modal-subtitle { font-size: 0.8rem; color: var(--silver); margin-bottom: 20px; }
+    .modal-list { display: flex; flex-direction: column; gap: 10px; }
+    .lib-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 14px; text-decoration: none; text-align: left; cursor: pointer; transition: background .15s, border-color .15s; }
+    .lib-item:hover { background: rgba(45,125,210,0.14); border-color: rgba(45,125,210,0.4); }
+    .lib-item.current { border-color: rgba(245,166,35,0.6); background: rgba(245,166,35,0.08); }
+    .lib-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: rgba(255,255,255,0.3); width: 28px; flex-shrink: 0; }
+    .lib-main { flex: 1; min-width: 0; }
+    .lib-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+    .lib-tagline { font-size: 0.75rem; color: var(--silver); margin-top: 2px; }
+    .lib-badge { font-family: 'Barlow Condensed', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 8px; flex-shrink: 0; background: rgba(45,125,210,0.25); color: var(--silver); }
+    .lib-badge.now { background: var(--gold); color: var(--navy); }
+    .lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 600px) { .lib-grid { grid-template-columns: 1fr; } }
+    .lib-search { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: var(--white); font-family: 'Barlow', sans-serif; font-size: 1rem; margin-bottom: 14px; }
+    .lib-search::placeholder { color: rgba(255,255,255,0.35); }
+    .anatomy-img-box { background: #fff; border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+    .anatomy-img-box img { width: 100%; height: auto; display: block; }
+    .muscle-used-in { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+
+    /* iPad landscape kiosk mode — everything on one screen */
+    @media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
+      .page { padding: 0 16px 24px; max-width: 100%; }
+      header { padding: 6px 0 4px; margin-bottom: 4px; }
+      .brand { padding: 3px 8px; border-radius: 7px; }
+      .brand img { height: 26px; }
+      .eyebrow { font-size: 1.6rem; margin-bottom: 1px; }
+      .exercise-name { font-size: clamp(3.2rem, 9vw, 6.5rem); margin-bottom: 1px; }
+      .tagline { font-size: 0.78rem; margin-bottom: 6px; }
+      .nav-bar { margin-bottom: 6px; gap: 6px; }
+      .nav-btn { min-height: 34px; font-size: 0.72rem; padding: 0 12px; }
+      .nav-btn.arrow { width: 34px; }
+      .gold-line { margin-bottom: 8px; height: 2px; }
+      .main-grid { grid-template-columns: 1fr 300px; gap: 12px; margin-bottom: 8px; }
+      .video-hint { font-size: 0.62rem; }
+      .sidebar { gap: 8px; }
+      .card { padding: 8px 12px; border-radius: 10px; }
+      .card-title { margin-bottom: 5px; font-size: 0.65rem; }
+      .description { font-size: 0.78rem; line-height: 1.4; }
+      .benefit-icon { width: 24px; height: 24px; font-size: 0.75rem; border-radius: 7px; }
+      .benefit-text { font-size: 0.62rem; }
+      .benefits-grid { gap: 5px; }
+      .muscle-tag { font-size: 0.62rem; padding: 2px 8px; }
+      .anatomy-body { width: 50px; }
+      .next-week-name { font-size: 1.2rem; }
+      .channel-blurb { font-size: 0.7rem; }
+      .yt-button { padding: 6px 12px; font-size: 0.75rem; margin-top: 6px; border-radius: 8px; }
+      #qrCode { width: 60px; height: 60px; }
+      .bottom-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .tips-list li { font-size: 0.72rem; padding: 4px 0; }
+      footer { margin-top: 6px; padding-top: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anim, .modal, .bg-glow { animation: none !important; }
+    }
+  </style>
 </head>
 <body>
-  <p>Exercise of the Week has moved. <a href="/Exercise-of-the-week/exercise-of-the-week.html">Go to this week's exercise →</a></p>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="page">
+  <header>
+    <a class="brand" href="index.html" aria-label="Exercise Library"><img src="fcf-logo.png" alt="Functional Core Fitness" width="202" height="48"></a>
+    <div class="header-right">
+      <div class="week-badge" id="weekBadge">Week —</div>
+      <div class="coach-line">with Coach Omar Lima</div>
+    </div>
+  </header>
+
+  <div class="hero" id="hero">
+    <div class="eyebrow" id="eyebrow">⚡ Exercise of the Week</div>
+    <h1 class="exercise-name" id="exerciseName">PLANK</h1>
+    <div class="tagline" id="exerciseTagline">Strong Core. Stronger You.</div>
+  </div>
+
+  <nav class="nav-bar" aria-label="Browse exercises">
+    <button class="nav-btn arrow" id="prevBtn" aria-label="Previous exercise">‹</button>
+    <span class="nav-count" id="navCount">1 / 30</span>
+    <button class="nav-btn arrow" id="nextBtn" aria-label="Next exercise">›</button>
+    <button class="nav-btn today" id="todayBtn">⚡ This Week</button>
+    <button class="nav-btn" id="libraryBtn">☰ All Exercises</button>
+  </nav>
+
+  <div class="gold-line"></div>
+  <div class="main-grid">
+    <div class="video-col">
+      <div class="video-wrap">
+        <iframe id="ytEmbed" title="Exercise tutorial video" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-hint">Swipe the title or use ‹ › to browse all exercises</div>
+    </div>
+    <div class="sidebar">
+      <div class="card">
+        <div class="card-title">About This Exercise</div>
+        <p class="description" id="exerciseDesc"></p>
+      </div>
+      <div class="card">
+        <div class="card-title">Muscles Worked <small>tap a muscle</small></div>
+        <div id="anatomyDiagram" class="anatomy-wrap"></div>
+        <div class="muscles-list" id="musclesList"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Benefits <small>tap to explore</small></div>
+        <div class="benefits-grid" id="benefitsGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title" id="nextTitle">Coming Next Week</div>
+        <div class="next-week-label" id="nextLabel">Get ready for →</div>
+        <div class="next-week-name" id="nextExercise">DEAD BUG</div>
+        <span class="next-week-tag" id="nextTag">Preview</span>
+      </div>
+      <div class="card channel-card">
+        <div class="card-title">Scan to Watch</div>
+        <div class="qr-row">
+          <div class="qr-box">
+            <img id="qrCode" src="" alt="QR code for this tutorial on YouTube">
+          </div>
+          <div>
+            <p class="channel-blurb" style="margin-bottom:8px;">Scan to watch the full tutorial on YouTube.</p>
+            <a class="yt-button" id="ytWatchLink" href="#" target="_blank" rel="noopener"><span>▶</span> <span id="ytWatchLabel">Watch Tutorial</span></a>
+            <a class="yt-button ghost" data-track="playlist_movement_foundations" href="https://www.youtube.com/playlist?list=PLUAb4em74JM1z9c5LUgac3hAJ4LNKqI6M" target="_blank" rel="noopener">📋 Movement Foundations</a>
+            <a class="yt-button ghost" data-track="playlist_core_control" href="https://www.youtube.com/playlist?list=PLUAb4em74JM3pwWhEvsIH4uHnm-fjaIMv" target="_blank" rel="noopener">📋 Core Control &amp; Stability</a>
+          </div>
+        </div>
+      </div>
+      <div class="card join-card">
+        <a class="join-link" href="join.html" data-track="join_click">✉️ Join the Community</a>
+        <p class="join-sub">Get weekly tips from Coach Omar</p>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-row">
+    <div class="card">
+      <div class="card-title">Coach Tips</div>
+      <ul class="tips-list" id="tipsList"></ul>
+    </div>
+    <div class="card channel-card">
+      <div class="card-title">More from Coach Omar</div>
+      <p class="channel-blurb">New exercise tutorials every week at Functional Core Fitness — Movement Foundations for everyone.</p>
+      <a class="yt-button" data-track="channel_click" href="https://www.youtube.com/@FunctionalCoreFitness?sub_confirmation=1" target="_blank" rel="noopener"><span>▶</span> Subscribe on YouTube</a>
+      <a class="yt-button ghost" data-track="library_page_click" href="index.html">📚 Full Video Library</a>
+      <div class="share-row">
+        <button class="yt-button ghost" id="shareBtn" type="button">🔗 Share This Exercise</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-brand">Functional Core Fitness</div>
+    <div class="footer-note">Updates automatically every Monday • No login required</div>
+  </footer>
+</div>
+
+<div class="swipe-feedback" id="swipeFeedback" aria-live="polite"></div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-subtitle" id="modalSubtitle"></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ANATOMY — small front/back diagram
+// ============================================================
+var muscleMap = {
+  "Quads":                ["fql","fqr"],
+  "Pectorals":            ["fch"],
+  "Rectus Abdominis":     ["fra"],
+  "Transverse Abdominis": ["fta"],
+  "Obliques":             ["fol","for"],
+  "Serratus Anterior":    ["fol","for"],
+  "Lower Abs":            ["fla"],
+  "Hip Flexors":          ["fhfl","fhfr"],
+  "Anterior Deltoid":     ["fsl","fsr"],
+  "Shoulders":            ["fsl","fsr","bsl","bsr"],
+  "Rear Deltoids":        ["bsl","bsr"],
+  "Triceps":              ["btl","btr"],
+  "Adductors":            ["fadl","fadr"],
+  "Calves":               ["bcl","bcr"],
+  "Peroneals":            ["fcll","fclr"],
+  "Tibialis Anterior":    ["ftl","ftr"],
+  "Glutes":               ["bgl","bgr"],
+  "Glute Medius":         ["bgml","bgmr"],
+  "Glute Minimus":        ["bgml","bgmr"],
+  "Hamstrings":           ["bhl","bhr"],
+  "Erector Spinae":       ["bel","ber"],
+  "Thoracic Spine":       ["bel","ber"],
+  "Rhomboids":            ["bub"],
+  "Lower Traps":          ["bub"],
+  "Lower Back":           ["blb"],
+  "Hip Abductors":        ["bgml","bgmr"],
+  "Hip Stabilizers":      ["bgml","bgmr","fhfl","fhfr"],
+  "Shoulder Stabilizers": ["fsl","fsr","bsl","bsr"],
+  "Core":                 ["fta","fra","fol","for"],
+  "Pelvic Floor":         ["fla"],
+  "Hip Rotators":         ["bgl","bgr"],
+  "TFL":                  ["bgml","bgmr"]
+};
+
+// Detailed anatomy images (tap a muscle tag to open)
+var muscleImages = {
+  "Hamstrings":"01-hamstrings", "Glutes":"02-glutes", "Erector Spinae":"03-erector-spinae-lower-back",
+  "Lower Back":"03-erector-spinae-lower-back", "Core":"04-core", "Quads":"05-quadriceps", "Calves":"06-calves",
+  "Hip Stabilizers":"07-hip-stabilizers", "Hip Flexors":"08-hip-flexors", "Adductors":"09-adductors",
+  "Glute Medius":"10-glute-medius", "Glute Minimus":"11-glute-minimus", "Hip Abductors":"12-hip-abductors",
+  "TFL":"13-tensor-fasciae-latae-tfl", "Transverse Abdominis":"14-transverse-abdominis", "Pelvic Floor":"15-pelvic-floor",
+  "Hip Rotators":"16-hip-rotators", "Shoulder Stabilizers":"17-shoulder-stabilizers", "Lower Abs":"18-lower-abs",
+  "Obliques":"19-obliques", "Pectorals":"20-pectorals-chest", "Shoulders":"21-shoulders",
+  "Rectus Abdominis":"22-rectus-abdominis", "Triceps":"23-triceps", "Anterior Deltoid":"24-anterior-deltoid",
+  "Peroneals":"25-peroneals", "Tibialis Anterior":"26-tibialis-anterior"
+};
+
+function ac(id, active) { return active.has(id) ? 'muscle-region active' : 'muscle-region'; }
+
+function buildAnatomy(muscles) {
+  var active = new Set();
+  muscles.forEach(function(m) { (muscleMap[m] || []).forEach(function(id) { active.add(id); }); });
+
+  var front = '<svg viewBox="0 0 60 130" xmlns="http://www.w3.org/2000/svg" aria-label="Front view">'
+    + '<ellipse cx="30" cy="9" rx="8" ry="9" class="body-outline"/>'
+    + '<rect x="26" y="17" width="8" height="6" class="body-outline"/>'
+    + '<rect x="17" y="23" width="26" height="36" rx="4" class="body-outline"/>'
+    + '<ellipse cx="24" cy="30" rx="6" ry="5" class="' + ac('fch',active) + '"/>'
+    + '<ellipse cx="36" cy="30" rx="6" ry="5" class="' + ac('fch',active) + '"/>'
+    + '<ellipse cx="12" cy="27" rx="5" ry="6" class="' + ac('fsl',active) + '"/>'
+    + '<ellipse cx="48" cy="27" rx="5" ry="6" class="' + ac('fsr',active) + '"/>'
+    + '<rect x="7" y="33" width="7" height="18" rx="3" class="body-outline"/>'
+    + '<rect x="46" y="33" width="7" height="18" rx="3" class="body-outline"/>'
+    + '<rect x="7" y="53" width="6" height="15" rx="3" class="body-outline"/>'
+    + '<rect x="47" y="53" width="6" height="15" rx="3" class="body-outline"/>'
+    + '<rect x="19" y="39" width="22" height="12" rx="3" class="' + ac('fta',active) + '"/>'
+    + '<rect x="25" y="37" width="10" height="16" rx="2" class="' + ac('fra',active) + '"/>'
+    + '<path d="M17,36 Q19,42 20,52 L17,52 Z" class="' + ac('fol',active) + '"/>'
+    + '<path d="M43,36 Q41,42 40,52 L43,52 Z" class="' + ac('for',active) + '"/>'
+    + '<ellipse cx="30" cy="54" rx="8" ry="4" class="' + ac('fla',active) + '"/>'
+    + '<ellipse cx="23" cy="61" rx="5" ry="4" class="' + ac('fhfl',active) + '"/>'
+    + '<ellipse cx="37" cy="61" rx="5" ry="4" class="' + ac('fhfr',active) + '"/>'
+    + '<rect x="18" y="65" width="11" height="28" rx="4" class="' + ac('fql',active) + '"/>'
+    + '<rect x="31" y="65" width="11" height="28" rx="4" class="' + ac('fqr',active) + '"/>'
+    + '<path d="M22,65 Q24,75 23,85 L20,85 Q19,75 20,65 Z" class="' + ac('fadl',active) + '"/>'
+    + '<path d="M38,65 Q36,75 37,85 L40,85 Q41,75 40,65 Z" class="' + ac('fadr',active) + '"/>'
+    + '<ellipse cx="23" cy="95" rx="5" ry="4" class="body-outline"/>'
+    + '<ellipse cx="37" cy="95" rx="5" ry="4" class="body-outline"/>'
+    + '<rect x="19" y="100" width="7" height="18" rx="3" class="' + ac('ftl',active) + '"/>'
+    + '<rect x="34" y="100" width="7" height="18" rx="3" class="' + ac('ftr',active) + '"/>'
+    + '<rect x="18" y="100" width="9" height="18" rx="3" class="' + ac('fcll',active) + '"/>'
+    + '<rect x="33" y="100" width="9" height="18" rx="3" class="' + ac('fclr',active) + '"/>'
+    + '<ellipse cx="22" cy="120" rx="6" ry="3" class="body-outline"/>'
+    + '<ellipse cx="38" cy="120" rx="6" ry="3" class="body-outline"/>'
+    + '</svg>';
+
+  var back = '<svg viewBox="0 0 60 130" xmlns="http://www.w3.org/2000/svg" aria-label="Back view">'
+    + '<ellipse cx="30" cy="9" rx="8" ry="9" class="body-outline"/>'
+    + '<rect x="26" y="17" width="8" height="6" class="body-outline"/>'
+    + '<rect x="17" y="23" width="26" height="36" rx="4" class="body-outline"/>'
+    + '<path d="M20,25 L40,25 L36,38 L24,38 Z" class="' + ac('bub',active) + '"/>'
+    + '<ellipse cx="12" cy="27" rx="5" ry="6" class="' + ac('bsl',active) + '"/>'
+    + '<ellipse cx="48" cy="27" rx="5" ry="6" class="' + ac('bsr',active) + '"/>'
+    + '<rect x="7" y="33" width="7" height="18" rx="3" class="body-outline"/>'
+    + '<rect x="46" y="33" width="7" height="18" rx="3" class="body-outline"/>'
+    + '<rect x="7" y="33" width="7" height="14" rx="3" class="' + ac('btl',active) + '"/>'
+    + '<rect x="46" y="33" width="7" height="14" rx="3" class="' + ac('btr',active) + '"/>'
+    + '<rect x="7" y="53" width="6" height="15" rx="3" class="body-outline"/>'
+    + '<rect x="47" y="53" width="6" height="15" rx="3" class="body-outline"/>'
+    + '<rect x="24" y="25" width="5" height="30" rx="2" class="' + ac('bel',active) + '"/>'
+    + '<rect x="31" y="25" width="5" height="30" rx="2" class="' + ac('ber',active) + '"/>'
+    + '<rect x="22" y="48" width="16" height="10" rx="2" class="' + ac('blb',active) + '"/>'
+    + '<ellipse cx="22" cy="60" rx="6" ry="4" class="' + ac('bgml',active) + '"/>'
+    + '<ellipse cx="38" cy="60" rx="6" ry="4" class="' + ac('bgmr',active) + '"/>'
+    + '<ellipse cx="23" cy="67" rx="7" ry="6" class="' + ac('bgl',active) + '"/>'
+    + '<ellipse cx="37" cy="67" rx="7" ry="6" class="' + ac('bgr',active) + '"/>'
+    + '<rect x="18" y="72" width="11" height="22" rx="4" class="' + ac('bhl',active) + '"/>'
+    + '<rect x="31" y="72" width="11" height="22" rx="4" class="' + ac('bhr',active) + '"/>'
+    + '<ellipse cx="23" cy="95" rx="5" ry="4" class="body-outline"/>'
+    + '<ellipse cx="37" cy="95" rx="5" ry="4" class="body-outline"/>'
+    + '<rect x="19" y="100" width="8" height="18" rx="3" class="' + ac('bcl',active) + '"/>'
+    + '<rect x="33" y="100" width="8" height="18" rx="3" class="' + ac('bcr',active) + '"/>'
+    + '<ellipse cx="22" cy="120" rx="6" ry="3" class="body-outline"/>'
+    + '<ellipse cx="38" cy="120" rx="6" ry="3" class="body-outline"/>'
+    + '</svg>';
+
+  return '<div class="anatomy-body">' + front + '</div><div class="anatomy-body">' + back + '</div>';
+}
+
+// ============================================================
+// EXERCISE DATA
+// To add a new exercise: add it to the END of this list.
+// The schedule adjusts itself — no offset to change.
+// ============================================================
+var exercises = [
+  { name:"BIRD DOG", tagline:"Core Stability & Balance.", videoId:"rDerTS524Og", desc:"The Bird Dog is one of the best exercises to improve core stability, balance, and spinal control. It strengthens your lower back, glutes, and deep abdominal muscles for better coordination and posture.", muscles:["Erector Spinae","Glutes","Core","Shoulder Stabilizers"], benefits:[{icon:"🔒",text:"Core Stability"},{icon:"🍑",text:"Glute Activation"},{icon:"⚖️",text:"Balance & Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Keep your spine neutral — no rotation allowed","Move slow and controlled, hold 2–3 seconds","Think 'long' — reach forward and back simultaneously","Keep hips square to the ground at all times"] },
+  { name:"DEAD BUG HOLD", tagline:"Core Stability & Control.", videoId:"DYf9ozrQ8-M", desc:"The Dead Bug Hold teaches your core to stabilize the spine while your limbs move independently — essential for injury prevention and athletic performance.", muscles:["Transverse Abdominis","Hip Flexors","Shoulder Stabilizers"], benefits:[{icon:"🔒",text:"Core Stability"},{icon:"🧠",text:"Motor Control"},{icon:"⚖️",text:"Balance & Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Press your lower back firmly into the floor","Move slowly — control beats speed every time","Exhale as you extend the opposite arm and leg","Never let your lower back arch off the ground"] },
+  { name:"LEG LOWERS", tagline:"Core Strength & Pelvic Stability.", videoId:"cyR2dI936yQ", desc:"Leg Lowers target your lower abs and pelvic stability — training your core to control your lower body under load while protecting the lumbar spine.", muscles:["Transverse Abdominis","Hip Flexors","Lower Abs"], benefits:[{icon:"💪",text:"Core Strength"},{icon:"🔒",text:"Pelvic Stability"},{icon:"🧠",text:"Motor Control"},{icon:"🛡️",text:"Lumbar Protection"}], tips:["Press your lower back into the floor throughout","Lower legs only as far as your back stays flat","Exhale on the way down for better core engagement","Keep the movement slow and controlled"] },
+  { name:"PALLOF PRESS", tagline:"Anti-Rotation Core Strength.", videoId:"toesHgIHcgo", desc:"The Pallof Press is an anti-rotation exercise that builds rotational stability — one of the most overlooked and important core qualities for sport and daily life.", muscles:["Transverse Abdominis","Obliques","Pectorals","Shoulders"], benefits:[{icon:"🔒",text:"Core Stability"},{icon:"💪",text:"Core Strength"},{icon:"🏃",text:"Athletic Performance"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Stand perpendicular to the cable or band anchor","Press straight out — resist the pull to rotate","Breathe normally — don't hold your breath","The challenge comes from resisting, not moving fast"] },
+  { name:"BENT-KNEE FALLOUT", tagline:"Core Stability & Pelvic Control.", videoId:"J6EdMjlfHmc", desc:"The Bent-Knee Fallout challenges your core's ability to maintain a neutral pelvis while your legs move — a key skill for injury prevention and functional strength.", muscles:["Transverse Abdominis","Pelvic Floor","Hip Rotators"], benefits:[{icon:"🔒",text:"Pelvic Stability"},{icon:"🔒",text:"Core Stability"},{icon:"🧠",text:"Motor Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Keep your lower back pressed to the floor","Let the knee fall only as far as your pelvis stays still","Move one leg at a time, slowly","Breathe out as you lower the leg"] },
+  { name:"HEEL SLIDE", tagline:"Core Bracing & Lower Ab Control.", videoId:"e3lxOV2Z9J8", desc:"The Heel Slide is a beginner-friendly core exercise that builds lower ab strength and teaches proper lumbar bracing — the foundation of all core training.", muscles:["Transverse Abdominis","Hip Flexors","Core"], benefits:[{icon:"💪",text:"Core Strength"},{icon:"🔒",text:"Core Stability"},{icon:"🛡️",text:"Lumbar Protection"},{icon:"📈",text:"Beginner Friendly"}], tips:["Flatten your lower back before you move","Slide the heel slowly — don't rush","Keep your core braced the entire time","Start with one leg, progress to alternating"] },
+  { name:"BRIDGE MARCH", tagline:"Glute Strength & Pelvic Control.", videoId:"Ydbdd7m7-W4", desc:"The Bridge March combines glute activation with single-leg pelvic stability — challenging your hip strength and core control at the same time.", muscles:["Glutes","Hamstrings","Hip Flexors","Core"], benefits:[{icon:"🍑",text:"Glute Activation"},{icon:"🔒",text:"Pelvic Stability"},{icon:"🦵",text:"Hip Strength"},{icon:"🔒",text:"Core Stability"}], tips:["Squeeze your glutes hard before lifting the foot","Keep your hips level — don't let one side drop","March slowly and with control","Drive through the heel of the planted foot"] },
+  { name:"BRIDGE", tagline:"Glute Activation & Hip Strength.", videoId:"KwleMZ5V7Ow", desc:"The Bridge is the foundational glute exercise — building hip extension strength, pelvic stability, and lower back health from the ground up.", muscles:["Glutes","Hamstrings","Core","Lower Back"], benefits:[{icon:"🍑",text:"Glute Activation"},{icon:"🦵",text:"Hip Strength"},{icon:"🔒",text:"Pelvic Stability"},{icon:"🛡️",text:"Lumbar Protection"}], tips:["Drive through your heels, not your toes","Squeeze your glutes at the top — hold 1–2 seconds","Keep your core braced throughout","Don't hyperextend your lower back at the top"] },
+  { name:"SINGLE-LEG ALPHABET TRACE", tagline:"Ankle, Knee & Hip Stability.", videoId:"HCP0Ff2drVE", desc:"The Single-Leg Alphabet Trace challenges ankle stability, proprioception, and hip control all at once — a powerful drill for balance and injury prevention.", muscles:["Peroneals","Tibialis Anterior","Hip Stabilizers","Core"], benefits:[{icon:"⚖️",text:"Balance & Control"},{icon:"🦵",text:"Hip Strength"},{icon:"🧠",text:"Motor Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Stand tall — don't let your upper body sway","Go through the full alphabet slowly","Keep a slight bend in your standing knee","Focus on a fixed point to help with balance"] },
+  { name:"HIP HINGE", tagline:"Build Strength & Protect Your Back.", videoId:"QojJl6xChfY", desc:"The Hip Hinge is the foundational movement pattern behind deadlifts, RDLs, and kettlebell swings. Mastering it protects your back and builds serious posterior chain strength.", muscles:["Hamstrings","Glutes","Erector Spinae","Core"], benefits:[{icon:"💪",text:"Core Strength"},{icon:"🍑",text:"Glute Activation"},{icon:"🏃",text:"Athletic Performance"},{icon:"🛡️",text:"Lumbar Protection"}], tips:["Push your hips BACK — it's a hinge, not a squat","Keep a neutral spine throughout","Feel the stretch in your hamstrings at the bottom","Drive through your hips to stand — not your back"] },
+  { name:"LUNGE", tagline:"Strength, Stability & Knee Health.", videoId:"4_G9-JLud6U", desc:"The Lunge builds single-leg strength, hip stability, and knee health. Coach Omar breaks down proper technique to maximize results and minimize injury risk.", muscles:["Quads","Glutes","Hamstrings","Calves","Core"], benefits:[{icon:"🦵",text:"Hip Strength"},{icon:"⚖️",text:"Balance & Control"},{icon:"🍑",text:"Glute Activation"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Keep your front knee tracking over your toes","Chest tall — don't lean forward","Drive through the front heel to stand","Control the descent — don't drop down"] },
+  { name:"SINGLE-LEG FORWARD REACH", tagline:"Balance, Hip Stability & Knee Control.", videoId:"xYtrS20PP_0", desc:"The Single-Leg Forward Reach challenges hip stability, balance, and knee control in a functional movement pattern that transfers directly to sport and daily life.", muscles:["Glutes","Hamstrings","Core","Hip Stabilizers"], benefits:[{icon:"⚖️",text:"Balance & Control"},{icon:"🦵",text:"Hip Strength"},{icon:"🧠",text:"Motor Control"},{icon:"🏃",text:"Athletic Performance"}], tips:["Keep your standing knee soft — never locked out","Hinge at the hip as you reach forward","Control the return — don't snap back up","Focus on a fixed point for better balance"] },
+  { name:"SINGLE-LEG ROMANIAN DEADLIFT", tagline:"Balance, Hip Stability & Strength.", videoId:"4nIUUVuuOr4", desc:"The Single-Leg RDL develops unilateral hamstring strength, hip stability, and balance — exposing and correcting left-right imbalances for better athletic performance.", muscles:["Hamstrings","Glutes","Core","Hip Stabilizers"], benefits:[{icon:"⚖️",text:"Balance & Control"},{icon:"🦵",text:"Hip Strength"},{icon:"💪",text:"Core Strength"},{icon:"🏃",text:"Athletic Performance"}], tips:["Focus on a fixed point for better balance","Hip hinge — push the rear leg back, don't just lean","Keep hips square to the ground throughout","Start with bodyweight before adding any load"] },
+  { name:"KNEELING TO TALL KNEELING", tagline:"A Simple Exercise Everyone Should Do.", videoId:"3z72ZfGDXXw", desc:"Kneeling to Tall Kneeling builds hip flexor strength, glute activation, and core stability in a simple movement pattern that improves posture and functional mobility.", muscles:["Hip Flexors","Glutes","Core","Adductors"], benefits:[{icon:"🦵",text:"Hip Strength"},{icon:"🍑",text:"Glute Activation"},{icon:"🔒",text:"Core Stability"},{icon:"📈",text:"Beginner Friendly"}], tips:["Squeeze your glute on the way up","Keep your core braced — don't arch your back","Move slowly and with full control","Keep your hips square as you rise"] },
+  { name:"DECELERATION SQUATS", tagline:"Control, Knee Stability & Movement.", videoId:"xKX841sMnIk", desc:"Deceleration Squats train your body to absorb force safely — a critical skill for athletes and anyone who wants healthy knees and injury-resilient movement patterns.", muscles:["Quads","Glutes","Hamstrings","Core","Calves"], benefits:[{icon:"🦵",text:"Hip Strength"},{icon:"🧠",text:"Motor Control"},{icon:"🏃",text:"Athletic Performance"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Land softly — think 'quiet feet'","Push knees out over toes as you absorb","Keep your chest tall throughout","Start slow, build speed as control improves"] },
+  { name:"BANDED SIDE-TO-SIDE WALKS", tagline:"Build Hip Strength & Prevent Injury.", videoId:"Vtactv6CVbA", desc:"Banded Side-to-Side Walks activate the glute medius and hip abductors — the muscles responsible for knee alignment, hip stability, and injury prevention.", muscles:["Glute Medius","Glute Minimus","Hip Abductors","TFL"], benefits:[{icon:"🍑",text:"Glute Activation"},{icon:"🦵",text:"Hip Strength"},{icon:"⚖️",text:"Balance & Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Keep tension in the band the entire time","Stay low — don't stand up between steps","Step wide enough to feel your hip working","Keep your toes forward — don't turn them out"] },
+  { name:"PUSH-UP", tagline:"Proper Form, Upper Body Strength.", videoId:"cOHvJvKhbIo", desc:"The Push-Up is a complete upper-body and core exercise. Coach Omar breaks down proper form so you build chest, shoulder, and tricep strength safely and efficiently.", muscles:["Pectorals","Triceps","Anterior Deltoid","Core"], benefits:[{icon:"💪",text:"Core Strength"},{icon:"🔒",text:"Core Stability"},{icon:"🏃",text:"Athletic Performance"},{icon:"📈",text:"Beginner Friendly"}], tips:["Body forms one straight line — no sagging hips","Elbows at 45° — not flared straight out","Full range: chest toward floor, arms full extension","Elevate hands to make easier, feet for harder"] },
+  { name:"PLANK", tagline:"Hold the Line. Build the Core.", videoId:"n141yZWEmn0", desc:"The Plank is the foundation of core training. Coach Omar breaks down proper technique so you build deep core strength, improve posture, and protect your lower back.", muscles:["Transverse Abdominis","Rectus Abdominis","Shoulders","Glutes"], benefits:[{icon:"💪",text:"Core Strength"},{icon:"🔒",text:"Core Stability"},{icon:"🧍",text:"Improves Posture"},{icon:"🛡️",text:"Lumbar Protection"}], tips:["Keep hips level — no sagging or piking up","Brace your abs like you're about to take a punch","Press the floor away — don't just hold on","Start at 20 sec, build toward 60+ seconds"] },
+  { name:"SIDE PLANK", tagline:"Lateral Strength. Anti-Lateral Flexion.", videoId:"dWntXGJ4cFg", desc:"The Side Plank targets the obliques, glute medius, and hip stabilizers — muscles most people neglect. Coach Omar shows you how to do it right for real lateral core strength.", muscles:["Obliques","Glute Medius","Transverse Abdominis","Shoulder Stabilizers"], benefits:[{icon:"🔒",text:"Core Stability"},{icon:"⚡",text:"Lateral Strength"},{icon:"🧍",text:"Improves Posture"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Elbow directly under your shoulder","Stack your feet or stagger for more balance","Keep hips lifted — don't let them sag","Build to 45+ seconds per side"] },
+  { name:"SPLIT-STANCE SQUAT", tagline:"Single-Leg Strength & Knee Stability.", videoId:"07_SRDAsoYI", desc:"The Split-Stance Squat builds single-leg strength and knee stability in a controlled, staggered position — a great stepping stone between a squat and a full lunge.", muscles:["Quads","Glutes","Hamstrings","Core"], benefits:[{icon:"🦵",text:"Hip Strength"},{icon:"⚖️",text:"Balance & Control"},{icon:"🍑",text:"Glute Activation"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Keep your front knee tracking over your toes","Stay tall — don't lean forward","Drive through the front heel","Control the descent on every rep"] },
+  { name:"SIDE LUNGE", tagline:"Lateral Strength & Hip Mobility.", videoId:"r-Qcgb_l4BU", desc:"The Side Lunge builds lateral hip strength, adductor flexibility, and single-leg stability — movements most training programs completely ignore.", muscles:["Quads","Glutes","Adductors","Core"], benefits:[{icon:"🦵",text:"Hip Strength"},{icon:"⚖️",text:"Balance & Control"},{icon:"🏃",text:"Athletic Performance"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Push hips back as you step out","Keep your chest tall throughout","Knee tracks over toes — don't cave in","Drive through the heel to return"] },
+  { name:"BEAR CRAWL HOLD", tagline:"Core Stability & Full Body Control.", videoId:"vpzXA9WDprk", desc:"The Bear Crawl Hold builds core stability, shoulder strength, and full-body tension from the ground up — one of the most underrated exercises in functional fitness.", muscles:["Core","Shoulder Stabilizers","Quads","Hip Flexors"], benefits:[{icon:"🔒",text:"Core Stability"},{icon:"💪",text:"Core Strength"},{icon:"🧠",text:"Motor Control"},{icon:"🏃",text:"Athletic Performance"}], tips:["Keep knees just one inch off the ground","Neutral spine — no sagging or arching","Breathe steadily — don't hold your breath","Build hold time before adding movement"] },
+  { name:"TIGER WALK", tagline:"Mobility, Strength & Coordination.", videoId:"I5W_lof7JlM", desc:"The Tiger Walk combines hip mobility, core stability, and full-body coordination in a flowing movement pattern that challenges your nervous system and builds functional strength.", muscles:["Core","Hip Flexors","Shoulder Stabilizers","Glutes"], benefits:[{icon:"🔒",text:"Core Stability"},{icon:"🧠",text:"Motor Control"},{icon:"🏃",text:"Athletic Performance"},{icon:"⚖️",text:"Balance & Control"}], tips:["Move slowly and with intention","Keep hips low throughout","Breathe rhythmically as you move","Focus on smooth, controlled transitions"] },
+  { name:"INCH WORM", tagline:"Full Body Mobility & Strength.", videoId:"R_lpI-9mAww", desc:"The Inch Worm is a full-body warm-up and strength exercise that challenges hamstring flexibility, core stability, and shoulder strength all in one flowing movement.", muscles:["Hamstrings","Core","Shoulder Stabilizers","Glutes"], benefits:[{icon:"💪",text:"Core Strength"},{icon:"🏃",text:"Athletic Performance"},{icon:"🧠",text:"Motor Control"},{icon:"⚖️",text:"Balance & Control"}], tips:["Keep legs as straight as possible when walking hands out","Squeeze your core at the top of the push-up position","Move slowly — feel every position","Walk feet up without bending knees as long as possible"] },
+  { name:"THREADING THE NEEDLE", tagline:"Upper Back Mobility & Rotation.", videoId:"UynTAe9JX9U", desc:"Threading the Needle opens up the upper back and shoulders through controlled rotation — a simple way to undo stiffness from sitting, driving, and screens.", muscles:["Thoracic Spine","Rhomboids","Rear Deltoids","Obliques"], benefits:[{icon:"🔄",text:"Spinal Rotation"},{icon:"🧍",text:"Improves Posture"},{icon:"🧠",text:"Motor Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Start on hands and knees, hips over knees","Reach under and through — let your shoulder sink","Follow your hand with your eyes","Exhale as you rotate deeper"] },
+  { name:"ADDUCTOR ROCKBACK", tagline:"Hip Mobility & Inner Thigh Control.", videoId:"61Sy4eZ8N_A", desc:"The Adductor Rockback stretches the inner thigh and improves hip mobility while you keep a neutral spine — great before squats, lunges, and lateral work.", muscles:["Adductors","Glutes","Hip Flexors","Core"], benefits:[{icon:"🦵",text:"Hip Mobility"},{icon:"🍑",text:"Glute Activation"},{icon:"🏃",text:"Athletic Performance"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Keep one leg straight out to the side, foot flat","Rock your hips back, not down","Keep your back flat — no rounding","Pause and breathe at the end range"] },
+  { name:"SCAPULAR PUSH-UP", tagline:"Shoulder Blade Control & Stability.", videoId:"NdiKpiaRGv4", desc:"The Scapular Push-Up trains your shoulder blades to move and stabilize properly — building the foundation for healthy shoulders, better push-ups, and pain-free overhead work.", muscles:["Serratus Anterior","Rhomboids","Lower Traps","Core"], benefits:[{icon:"💪",text:"Shoulder Stability"},{icon:"🧍",text:"Improves Posture"},{icon:"🧠",text:"Motor Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Keep your arms straight — elbows never bend","Let your chest sink between your shoulder blades","Push the floor away to spread the blades apart","Hold a solid plank — no sagging hips"] },
+  { name:"HIP SUPPORTED AIRPLANES", tagline:"Hip Control, Balance & Rotation.", videoId:"zQUOuf3gLWc", desc:"Hip Supported Airplanes train your hip to rotate and stabilize over a single leg — using support so you can focus on clean control. Great for balance, knee alignment, and resilient hips.", muscles:["Glute Medius","Glutes","Hip Rotators","Core"], benefits:[{icon:"⚖️",text:"Balance & Control"},{icon:"🦵",text:"Hip Strength"},{icon:"🧠",text:"Motor Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Use your support lightly — let the hip do the work","Hinge forward first, then rotate the pelvis open and closed","Keep the standing knee soft and tracking over the toes","Move slowly — control beats range"] },
+  { name:"90/90 HIP SWITCH", tagline:"Hip Mobility & Rotation.", videoId:"UNaEOTmqgOA", desc:"The 90/90 Hip Switch moves both hips through internal and external rotation — restoring the hip mobility you need for squatting, getting up off the floor, and moving freely.", muscles:["Hip Rotators","Glutes","Adductors","Hip Flexors"], benefits:[{icon:"🦵",text:"Hip Mobility"},{icon:"🧍",text:"Improves Posture"},{icon:"📈",text:"Beginner Friendly"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Sit tall — lean back on your hands if you need to","Rotate from the hips, keeping your feet planted","Switch sides slowly and with control","Only go as far as you can without pain"] },
+  { name:"HIP CARS", tagline:"Controlled Hip Rotation & Joint Health.", videoId:"yTH8jkK8ofM", desc:"Hip CARs (Controlled Articular Rotations) take your hip through its full range in slow, controlled circles — keeping the joint healthy, building active mobility, and teaching your body to own every inch of its range.", muscles:["Hip Rotators","Hip Flexors","Glutes","Core"], benefits:[{icon:"🦵",text:"Hip Mobility"},{icon:"🧠",text:"Motor Control"},{icon:"🔒",text:"Core Stability"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Brace your core — only the hip moves","Make the biggest circle you can control","Go slow — 5 to 10 seconds per circle","Reverse direction and repeat on both sides"] },
+  { name:"STANDING HIP CARS", tagline:"Hip Mobility & Single-Leg Balance.", videoId:"LJyKbp026oY", desc:"Standing Hip CARs take your hip through slow, controlled circles while you balance on the other leg — building active hip mobility, joint health, and single-leg stability at the same time.", muscles:["Hip Rotators","Hip Flexors","Glute Medius","Core"], benefits:[{icon:"🦵",text:"Hip Mobility"},{icon:"⚖️",text:"Balance & Control"},{icon:"🧠",text:"Motor Control"},{icon:"🛡️",text:"Injury Prevention"}], tips:["Hold a wall or rack lightly for support","Stand tall — only the moving hip should rotate","Make the biggest circle you can control, slowly","Reverse direction and repeat on both legs"] }
+];
+
+// ============================================================
+// ROTATION — one exercise per week, changes every Monday.
+// Counts weeks from a fixed Monday so it never jumps at New Year.
+// ANCHOR_INDEX = position (0-based) shown the week of ANCHOR.
+// ============================================================
+var ANCHOR = Date.UTC(2026, 10, 23); // Monday, Nov 23 2026
+var ANCHOR_INDEX = 11;               // Single-Leg Forward Reach
+var WEEK_MS = 7 * 86400000;
+
+function mod(n, m) { return ((n % m) + m) % m; }
+function mondayUTC(date) {
+  var d = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  var dow = new Date(d).getUTCDay() || 7;   // Mon=1 … Sun=7
+  return d - (dow - 1) * 86400000;
+}
+function isoWeek(date) {
+  var d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  var dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  var yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+}
+function slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+exercises.forEach(function(ex) { ex.slug = slugify(ex.name); });
+function titleCase(s) { return s.toLowerCase().replace(/(^|[\s\-\/])([a-z])/g, function(m, p, c) { return p + c.toUpperCase(); }); }
+
+var today = new Date();
+var monday = mondayUTC(today);
+var weeksSinceAnchor = Math.round((monday - ANCHOR) / WEEK_MS);
+var weekIndex = mod(ANCHOR_INDEX + weeksSinceAnchor, exercises.length);
+
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+(function() {
+  var m = new Date(monday), s = new Date(monday + 6 * 86400000);
+  var range = MONTHS[m.getUTCMonth()] + ' ' + m.getUTCDate() + '–' + (s.getUTCMonth() !== m.getUTCMonth() ? MONTHS[s.getUTCMonth()] + ' ' : '') + s.getUTCDate();
+  document.getElementById('weekBadge').textContent = 'Week ' + isoWeek(today) + ' · ' + range;
+})();
+
+// ============================================================
+// ANALYTICS helper (GA4)
+// ============================================================
+function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+
+// ============================================================
+// RENDER
+// ============================================================
+var activeIndex = weekIndex;
+var lastTrigger = null;
+
+function el(id) { return document.getElementById(id); }
+
+function fitTitle() {
+  var n = el('exerciseName');
+  n.style.fontSize = '';
+  var size = parseFloat(getComputedStyle(n).fontSize);
+  // Measure the longest word so names never break mid-word
+  var probe = document.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit';
+  n.appendChild(probe);
+  var words = n.firstChild && n.firstChild.nodeType === 3 ? n.firstChild.nodeValue.split(/\s+/) : [];
+  var guard = 0;
+  while (guard++ < 40) {
+    var widest = 0;
+    words.forEach(function(w) { probe.textContent = w; widest = Math.max(widest, probe.offsetWidth); });
+    if (widest <= n.clientWidth || size < 24) break;
+    size *= 0.94; n.style.fontSize = size + 'px';
+  }
+  n.removeChild(probe);
+}
+window.addEventListener('resize', function() { fitTitle(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function() { fitTitle(); });
+
+function renderExercise(idx, opts) {
+  opts = opts || {};
+  var i = mod(idx, exercises.length);
+  activeIndex = i;
+  var ex = exercises[i];
+  var isThisWeek = (i === weekIndex);
+
+  ['exerciseName','exerciseTagline','eyebrow'].forEach(function(id) {
+    var n = el(id); n.classList.remove('anim'); void n.offsetWidth; n.classList.add('anim');
+  });
+  el('exerciseName').textContent = ex.name;
+  el('exerciseTagline').textContent = ex.tagline;
+  fitTitle();
+  el('exerciseDesc').textContent = ex.desc;
+  el('eyebrow').textContent = isThisWeek ? '⚡ Exercise of the Week' : 'Exercise Library';
+  el('eyebrow').classList.toggle('browsing', !isThisWeek);
+  el('todayBtn').classList.toggle('show', !isThisWeek);
+  el('navCount').textContent = (i + 1) + ' / ' + exercises.length;
+  document.title = titleCase(ex.name) + ' — Exercise of the Week · Functional Core Fitness';
+
+  // "Next" card: real schedule when on this week, otherwise next in library
+  var nextEx = exercises[mod(i + 1, exercises.length)];
+  el('nextExercise').textContent = nextEx.name;
+  el('nextTitle').textContent = isThisWeek ? 'Coming Next Week' : 'Next in the Library';
+  el('nextLabel').textContent = isThisWeek ? 'Get ready for →' : 'Tap › to see';
+  el('nextTag').textContent = isThisWeek ? 'Preview' : '#' + (mod(i + 1, exercises.length) + 1);
+
+  var title = titleCase(ex.name);
+  el('ytWatchLabel').textContent = 'Watch the ' + title + ' Tutorial';
+  var url = 'https://www.youtube.com/watch?v=' + ex.videoId;
+  el('ytEmbed').src = 'https://www.youtube-nocookie.com/embed/' + ex.videoId + '?rel=0&modestbranding=1&playsinline=1';
+  el('ytEmbed').title = title + ' tutorial video';
+  el('ytWatchLink').href = url;
+  el('qrCode').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(url) + '&color=0a1628&bgcolor=ffffff&margin=4';
+
+  el('anatomyDiagram').innerHTML = buildAnatomy(ex.muscles);
+
+  var ml = el('musclesList'); ml.innerHTML = '';
+  ex.muscles.forEach(function(m) {
+    var hasImg = !!muscleImages[m];
+    var tag = document.createElement(hasImg ? 'button' : 'span');
+    tag.className = 'muscle-tag';
+    tag.textContent = m;
+    if (hasImg) { tag.type = 'button'; tag.setAttribute('aria-label', 'See ' + m + ' anatomy'); tag.addEventListener('click', function() { openMuscle(m, tag); }); }
+    ml.appendChild(tag);
+  });
+
+  var bg = el('benefitsGrid'); bg.innerHTML = '';
+  ex.benefits.forEach(function(b) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'benefit';
+    var ic = document.createElement('div'); ic.className = 'benefit-icon'; ic.textContent = b.icon;
+    var tx = document.createElement('div'); tx.className = 'benefit-text'; tx.textContent = b.text;
+    btn.appendChild(ic); btn.appendChild(tx);
+    btn.addEventListener('click', function() { openBenefit(b.text, btn); });
+    bg.appendChild(btn);
+  });
+
+  var tl = el('tipsList'); tl.innerHTML = '';
+  ex.tips.forEach(function(tip) {
+    var li = document.createElement('li');
+    var dot = document.createElement('div'); dot.className = 'tip-dot';
+    var sp = document.createElement('span'); sp.textContent = tip;
+    li.appendChild(dot); li.appendChild(sp); tl.appendChild(li);
+  });
+
+  // Shareable link: ?ex=bird-dog (clean URL when on this week)
+  if (!opts.skipUrl && window.history && history.replaceState) {
+    var u = new URL(window.location.href);
+    if (isThisWeek) u.searchParams.delete('ex'); else u.searchParams.set('ex', ex.slug);
+    history.replaceState(null, '', u.toString());
+  }
+  if (!opts.silent) track('exercise_view', { exercise_name: title, exercise_position: i + 1, is_this_week: isThisWeek, method: opts.method || 'load' });
+}
+
+// Start on a shared exercise if the link has ?ex=…
+(function() {
+  var start = weekIndex;
+  try {
+    var want = new URL(window.location.href).searchParams.get('ex');
+    if (want) {
+      var f = exercises.findIndex(function(e) { return e.slug === want; });
+      if (f >= 0) start = f;
+    }
+  } catch (e) {}
+  renderExercise(start, { method: start === weekIndex ? 'load' : 'shared_link' });
+})();
+
+// ============================================================
+// NAVIGATION — buttons, keyboard, swipe
+// ============================================================
+var swipeFeedback = el('swipeFeedback');
+function flash(msg) {
+  swipeFeedback.textContent = msg;
+  swipeFeedback.classList.add('show');
+  clearTimeout(swipeFeedback._t);
+  swipeFeedback._t = setTimeout(function() { swipeFeedback.classList.remove('show'); }, 900);
+}
+function step(dir, method) {
+  renderExercise(activeIndex + dir, { method: method });
+  flash((dir > 0 ? '→ ' : '← ') + exercises[activeIndex].name);
+}
+el('prevBtn').addEventListener('click', function() { step(-1, 'button'); });
+el('nextBtn').addEventListener('click', function() { step(1, 'button'); });
+el('todayBtn').addEventListener('click', function() { renderExercise(weekIndex, { method: 'this_week' }); });
+document.addEventListener('keydown', function(e) {
+  if (el('modalOverlay').classList.contains('active')) { if (e.key === 'Escape') closeModal(); return; }
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') step(1, 'keyboard');
+  else if (e.key === 'ArrowLeft') step(-1, 'keyboard');
+});
+
+// The video frame swallows touches, so swipes are read on the title area and the page around the video
+var sx = 0, sy = 0, st = 0;
+function onStart(e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }
+function onEnd(e) {
+  var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - st < 800) step(dx < 0 ? 1 : -1, 'swipe');
+}
+['hero', 'navCount'].forEach(function(id) {
+  el(id).addEventListener('touchstart', onStart, { passive: true });
+  el(id).addEventListener('touchend', onEnd, { passive: true });
+});
+document.querySelector('.video-hint').addEventListener('touchstart', onStart, { passive: true });
+document.querySelector('.video-hint').addEventListener('touchend', onEnd, { passive: true });
+
+// ============================================================
+// MODALS — benefits, muscles, full library
+// ============================================================
+var overlay = el('modalOverlay');
+function openModal(title, subtitle, bodyNode, wide, trigger) {
+  lastTrigger = trigger || null;
+  el('modalTitle').textContent = title;
+  el('modalSubtitle').textContent = subtitle;
+  var body = el('modalBody'); body.innerHTML = ''; body.appendChild(bodyNode);
+  el('modalBox').classList.toggle('wide', !!wide);
+  overlay.classList.add('active');
+  el('modalBox').scrollTop = 0;
+  el('modalClose').focus();
+}
+function closeModal() {
+  overlay.classList.remove('active');
+  if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+}
+el('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+
+function libItem(ex, idx, badge) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'lib-item' + (idx === activeIndex ? ' current' : '');
+  var num = document.createElement('div'); num.className = 'lib-num'; num.textContent = idx + 1;
+  var main = document.createElement('div'); main.className = 'lib-main';
+  var nm = document.createElement('div'); nm.className = 'lib-name'; nm.textContent = ex.name;
+  var tg = document.createElement('div'); tg.className = 'lib-tagline'; tg.textContent = ex.tagline;
+  main.appendChild(nm); main.appendChild(tg);
+  var bd = document.createElement('span'); bd.className = 'lib-badge' + (idx === weekIndex ? ' now' : '');
+  bd.textContent = idx === weekIndex ? 'This Week' : (badge || 'View');
+  b.appendChild(num); b.appendChild(main); b.appendChild(bd);
+  b.addEventListener('click', function() { closeModal(); renderExercise(idx, { method: 'library' }); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  return b;
+}
+
+function openBenefit(benefitText, trigger) {
+  var list = document.createElement('div'); list.className = 'modal-list';
+  var n = 0;
+  exercises.forEach(function(ex, idx) {
+    if (ex.benefits.some(function(b) { return b.text === benefitText; })) { list.appendChild(libItem(ex, idx)); n++; }
+  });
+  openModal(benefitText, n + ' exercise' + (n !== 1 ? 's' : '') + ' in the library with this benefit — tap one to view it', list, false, trigger);
+  track('benefit_open', { benefit: benefitText });
+}
+
+function openMuscle(muscle, trigger) {
+  var wrap = document.createElement('div');
+  var box = document.createElement('div'); box.className = 'anatomy-img-box';
+  var img = document.createElement('img');
+  img.src = 'anatomy/' + muscleImages[muscle] + '.jpg';
+  img.alt = muscle + ' anatomy illustration';
+  img.width = 1000; img.height = 549;
+  box.appendChild(img); wrap.appendChild(box);
+  var used = exercises.map(function(ex, idx) { return { ex: ex, idx: idx }; }).filter(function(o) { return o.ex.muscles.indexOf(muscle) >= 0; });
+  var h = document.createElement('div'); h.className = 'muscle-used-in'; h.textContent = 'Exercises that train it (' + used.length + ')';
+  wrap.appendChild(h);
+  var list = document.createElement('div'); list.className = 'modal-list';
+  used.forEach(function(o) { list.appendChild(libItem(o.ex, o.idx)); });
+  wrap.appendChild(list);
+  openModal(muscle, 'Where it is and what it does for you', wrap, false, trigger);
+  track('muscle_open', { muscle: muscle });
+}
+
+el('libraryBtn').addEventListener('click', function() {
+  var wrap = document.createElement('div');
+  var search = document.createElement('input');
+  search.type = 'search'; search.className = 'lib-search'; search.placeholder = 'Search exercises, muscles or benefits…';
+  search.setAttribute('aria-label', 'Search exercises');
+  var grid = document.createElement('div'); grid.className = 'lib-grid';
+  function fill(q) {
+    grid.innerHTML = '';
+    q = (q || '').trim().toLowerCase();
+    exercises.forEach(function(ex, idx) {
+      var hay = (ex.name + ' ' + ex.tagline + ' ' + ex.muscles.join(' ') + ' ' + ex.benefits.map(function(b) { return b.text; }).join(' ')).toLowerCase();
+      if (!q || hay.indexOf(q) >= 0) grid.appendChild(libItem(ex, idx));
+    });
+    if (!grid.children.length) { var p = document.createElement('p'); p.className = 'channel-blurb'; p.textContent = 'No matches.'; grid.appendChild(p); }
+  }
+  search.addEventListener('input', function() { fill(search.value); });
+  fill('');
+  wrap.appendChild(search); wrap.appendChild(grid);
+  openModal('All Exercises', exercises.length + ' movements · a new one every Monday', wrap, true, el('libraryBtn'));
+  track('library_open');
+});
+
+// ============================================================
+// SHARE + click tracking
+// ============================================================
+el('shareBtn').addEventListener('click', function() {
+  var ex = exercises[activeIndex];
+  var u = new URL(window.location.href);
+  u.searchParams.set('ex', ex.slug);
+  var data = { title: titleCase(ex.name) + ' — Functional Core Fitness', text: 'Try this with Coach Omar: ' + titleCase(ex.name), url: u.toString() };
+  track('share', { method: navigator.share ? 'native' : 'copy', content_type: 'exercise', item_id: ex.slug });
+  if (navigator.share) { navigator.share(data).catch(function() {}); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(data.url).then(function() { flash('Link copied'); }); }
+  else { window.prompt('Copy this link:', data.url); }
+});
+el('ytWatchLink').addEventListener('click', function() { track('video_click', { exercise_name: titleCase(exercises[activeIndex].name) }); });
+document.querySelectorAll('[data-track]').forEach(function(a) {
+  a.addEventListener('click', function() { track(a.getAttribute('data-track')); });
+});
+</script>
 </body>
 </html>
